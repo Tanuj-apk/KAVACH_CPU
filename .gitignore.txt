@@ -1,0 +1,18 @@
+# CCS build output
+Debug/
+Release/
+
+# CCS metadata
+.settings/
+.launches/
+
+# Object and output files
+*.out
+*.map
+*.obj
+*.d
+*.log
+
+# OS junk
+.DS_Store
+Thumbs.db

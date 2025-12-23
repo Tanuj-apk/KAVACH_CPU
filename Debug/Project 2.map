@@ -1,0 +1,861 @@
+******************************************************************************
+                  TI ARM Linker PC v20.2.7                     
+******************************************************************************
+>> Linked Tue Dec 23 12:54:17 2025
+
+OUTPUT FILE NAME:   <Project 2.out>
+ENTRY POINT SYMBOL: "_c_int00"  address: 0000a038
+
+
+MEMORY CONFIGURATION
+
+         name            origin    length      used     unused   attr    fill
+----------------------  --------  ---------  --------  --------  ----  --------
+  VECTORS               00000000   00000020  00000020  00000000     X
+  FLASH0                00000020   0013ffe0  0000bd1d  001342c3  R  X
+  STACKS                08000000   00001500  00000000  00001500  RW  
+  RAM                   08001500   0002eb00  000002c7  0002e839  RW  
+
+
+SEGMENT ALLOCATION MAP
+
+run origin  load origin   length   init length attrs members
+----------  ----------- ---------- ----------- ----- -------
+00000000    00000000    0000bd40   0000bd40    r-x
+  00000000    00000000    00000020   00000020    r-x .intvecs
+  00000020    00000020    0000b9a8   0000b9a8    r-x .text
+  0000b9c8    0000b9c8    0000033d   0000033d    r-- .const
+  0000bd08    0000bd08    00000038   00000038    r-- .cinit
+08001500    08001500    000002c8   00000000    rw-
+  08001500    08001500    0000028b   00000000    rw- .bss
+  0800178c    0800178c    0000003c   00000000    rw- .data
+
+
+SECTION ALLOCATION MAP
+
+ output                                  attributes/
+section   page    origin      length       input sections
+--------  ----  ----------  ----------   ----------------
+.intvecs   0    00000000    00000020     
+                  00000000    00000020     sys_intvecs.obj (.intvecs)
+
+.text      0    00000020    0000b9a8     
+                  00000020    00002cdc     sys_selftest.obj (.text)
+                  00002cfc    0000144c     gps.obj (.text)
+                  00004148    00000b64     system.obj (.text)
+                  00004cac    00000b08     can.obj (.text)
+                  000057b4    00000a58     sys_vim.obj (.text)
+                  0000620c    00000a4e     rtsv7R4_T_be_v3D16_eabi.lib : _printfi.c.obj (.text:__TI_printfi)
+                  00006c5a    00000002                                 : div0.asm.obj (.text)
+                  00006c5c    00000a2c     sci.obj (.text)
+                  00007688    000008b4     pinmux.obj (.text)
+                  00007f3c    00000664     errata_SSWF021_45.obj (.text)
+                  000085a0    0000063c     rti.obj (.text)
+                  00008bdc    000005d4     sci.obj (.text:retain)
+                  000091b0    000005bc     esm.obj (.text)
+                  0000976c    0000034c     sys_core.obj (.text)
+                  00009ab8    000002cc     sys_vim.obj (.text:retain)
+                  00009d84    000002b4     rtsv7R4_T_be_v3D16_eabi.lib : ull_div32.asm.obj (.text)
+                  0000a038    00000288     sys_startup.obj (.text:retain)
+                  0000a2c0    00000248     rtsv7R4_T_be_v3D16_eabi.lib : _printfi.c.obj (.text:_pconv_a)
+                  0000a508    00000234     sys_main.obj (.text)
+                  0000a73c    000001ac     can_if.obj (.text)
+                  0000a8e8    000001a0     rtsv7R4_T_be_v3D16_eabi.lib : _printfi.c.obj (.text:_pconv_g)
+                  0000aa88    00000114     esm.obj (.text:retain)
+                  0000ab9c    00000104     rtsv7R4_T_be_v3D16_eabi.lib : _printfi.c.obj (.text:_pconv_e)
+                  0000aca0    00000100     can.obj (.text:retain)
+                  0000ada0    000000fc     rtsv7R4_T_be_v3D16_eabi.lib : _printfi.c.obj (.text:fcvt)
+                  0000ae9c    000000f0                                 : s_scalbn.c.obj (.text:scalbn)
+                  0000af8c    000000e8     dabort.obj (.text)
+                  0000b074    000000e0     rtsv7R4_T_be_v3D16_eabi.lib : s_floor.c.obj (.text:floor)
+                  0000b154    000000e0     sys_pmu.obj (.text)
+                  0000b234    000000cc     notification.obj (.text)
+                  0000b300    000000ad     rtsv7R4_T_be_v3D16_eabi.lib : _printfi.c.obj (.text:_ltostr)
+                  0000b3ad    00000001     --HOLE-- [fill = 0]
+                  0000b3ae    0000009c                                 : memcpy_t2.asm.obj (.text)
+                  0000b44a    0000007a                                 : _printfi.c.obj (.text:_mcpy)
+                  0000b4c4    0000007a                                 : memset_t2.asm.obj (.text)
+                  0000b53e    00000002     --HOLE-- [fill = 0]
+                  0000b540    00000074                                 : s_frexp.c.obj (.text:frexp)
+                  0000b5b4    0000006c                                 : copy_decompress_lzss.c.obj (.text:decompress:lzss:__TI_decompress_lzss)
+                  0000b620    00000054                                 : _ltoa.c.obj (.text:__TI_ltoa)
+                  0000b674    00000054                                 : _printfi.c.obj (.text:_ecpy)
+                  0000b6c8    00000050                                 : _printfi.c.obj (.text:_pconv_f)
+                  0000b718    00000050                                 : atoi.c.obj (.text:atoi)
+                  0000b768    00000050                                 : u_div32.asm.obj (.text)
+                  0000b7b8    0000004c     rti.obj (.text:retain)
+                  0000b804    00000044     rtsv7R4_T_be_v3D16_eabi.lib : autoinit.c.obj (.text:__TI_auto_init_nobinit_nopinit:__TI_auto_init_nobinit_nopinit)
+                  0000b848    00000040                                 : _printfi.c.obj (.text:_fcpy)
+                  0000b888    00000040                                 : sprintf.c.obj (.text:sprintf)
+                  0000b8c8    00000026                                 : memccpy.c.obj (.text:memccpy)
+                  0000b8ee    0000001e                                 : s_copysign.c.obj (.text:copysign)
+                  0000b90c    0000001c     can_manager.obj (.text)
+                  0000b928    0000001c     rtsv7R4_T_be_v3D16_eabi.lib : copy_zero_init.c.obj (.text:decompress:ZI:__TI_zero_init_nomemset:__TI_zero_init_nomemset)
+                  0000b944    0000001a                                 : sprintf.c.obj (.text:_outs)
+                  0000b95e    00000016                                 : strchr.c.obj (.text:strchr)
+                  0000b974    00000016                                 : strlen.c.obj (.text:strlen)
+                  0000b98a    00000012                                 : wcslen.c.obj (.text:wcslen)
+                  0000b99c    0000000e                                 : copy_decompress_none.c.obj (.text:decompress:none:__TI_decompress_none)
+                  0000b9aa    0000000a                                 : sprintf.c.obj (.text:_outc)
+                  0000b9b4    00000008                                 : errno.c.obj (.text:__aeabi_errno_addr)
+                  0000b9bc    00000004                                 : exit.c.obj (.text:abort:abort)
+                  0000b9c0    00000004     sys_phantom.obj (.text:retain)
+                  0000b9c4    00000004     sys_startup.obj (.text)
+
+.const     0    0000b9c8    0000033d     
+                  0000b9c8    00000200     sys_vim.obj (.const:s_vim_init)
+                  0000bbc8    00000101     rtsv7R4_T_be_v3D16_eabi.lib : ctype.c.obj (.const:.string:_ctypes_)
+                  0000bcc9    00000003     --HOLE-- [fill = 0]
+                  0000bccc    00000020     can.obj (.const:s_canByteOrder)
+                  0000bcec    00000019     sys_main.obj (.const:.string:$P$T0$1)
+
+.cinit     0    0000bd08    00000038     
+                  0000bd08    0000000f     (.cinit..data.load) [load image, compression = lzss]
+                  0000bd17    00000001     --HOLE-- [fill = 0]
+                  0000bd18    0000000c     (__TI_handler_table)
+                  0000bd24    00000004     --HOLE-- [fill = 0]
+                  0000bd28    00000008     (.cinit..bss.load) [load image, compression = zero_init]
+                  0000bd30    00000010     (__TI_cinit_table)
+
+.bss       0    08001500    0000028b     UNINITIALIZED
+                  08001500    00000100     (.common:gps1_rx_buf)
+                  08001600    00000100     (.common:gps2_rx_buf)
+                  08001700    00000028     sci.obj (.bss:g_sciTransfer_t)
+                  08001728    00000019     (.common:gps1_frame)
+                  08001741    00000019     (.common:gps2_frame)
+                  0800175a    00000018     gps.obj (.bss:gps1_frame_buf)
+                  08001772    00000018     gps.obj (.bss:gps2_frame_buf)
+                  0800178a    00000001     (.common:rx_byte)
+
+.data      0    0800178c    0000003c     UNINITIALIZED
+                  0800178c    00000036     gps.obj (.data)
+                  080017c2    00000002     --HOLE--
+                  080017c4    00000004     rtsv7R4_T_be_v3D16_eabi.lib : errno.c.obj (.data)
+
+__llvm_prf_cnts 
+*          0    08001500    00000000     UNINITIALIZED
+
+MODULE SUMMARY
+
+       Module                       code    ro data   rw data
+       ------                       ----    -------   -------
+    .\Drivers\
+       gps.obj                      5196    0         665    
+       can_if.obj                   428     0         0      
+       can_manager.obj              28      0         0      
+    +--+----------------------------+-------+---------+---------+
+       Total:                       5652    0         665    
+                                                             
+    .\source\
+       sys_selftest.obj             11484   0         0      
+       sci.obj                      4096    0         40     
+       sys_vim.obj                  3364    512       0      
+       can.obj                      3080    32        0      
+       system.obj                   2916    0         0      
+       pinmux.obj                   2228    0         0      
+       esm.obj                      1744    0         0      
+       rti.obj                      1672    0         0      
+       errata_SSWF021_45.obj        1636    0         0      
+       sys_core.obj                 844     0         0      
+       sys_startup.obj              652     0         0      
+       sys_main.obj                 564     25        0      
+       dabort.obj                   232     0         0      
+       sys_pmu.obj                  224     0         0      
+       notification.obj             204     0         0      
+       sys_intvecs.obj              32      0         0      
+       sys_phantom.obj              4       0         0      
+    +--+----------------------------+-------+---------+---------+
+       Total:                       34976   569       40     
+                                                             
+    C:/ti/ccs1281/ccs/tools/compiler/ti-cgt-arm_20.2.7.LTS/lib/rtsv7R4_T_be_v3D16_eabi.lib
+       _printfi.c.obj               4673    0         0      
+       ull_div32.asm.obj            692     0         0      
+       ctype.c.obj                  0       257       0      
+       s_scalbn.c.obj               240     0         0      
+       s_floor.c.obj                224     0         0      
+       memcpy_t2.asm.obj            156     0         0      
+       memset_t2.asm.obj            122     0         0      
+       s_frexp.c.obj                116     0         0      
+       copy_decompress_lzss.c.obj   108     0         0      
+       sprintf.c.obj                100     0         0      
+       _ltoa.c.obj                  84      0         0      
+       atoi.c.obj                   80      0         0      
+       u_div32.asm.obj              80      0         0      
+       autoinit.c.obj               68      0         0      
+       memccpy.c.obj                38      0         0      
+       s_copysign.c.obj             30      0         0      
+       copy_zero_init.c.obj         28      0         0      
+       strchr.c.obj                 22      0         0      
+       strlen.c.obj                 22      0         0      
+       wcslen.c.obj                 18      0         0      
+       copy_decompress_none.c.obj   14      0         0      
+       errno.c.obj                  8       0         4      
+       exit.c.obj                   4       0         0      
+       div0.asm.obj                 2       0         0      
+    +--+----------------------------+-------+---------+---------+
+       Total:                       6929    257       4      
+                                                             
+       Linker Generated:            0       51        0      
+    +--+----------------------------+-------+---------+---------+
+       Grand Total:                 47557   877       709    
+
+
+LINKER GENERATED COPY TABLES
+
+__TI_cinit_table @ 0000bd30 records: 2, size/record: 8, table size: 16
+	.data: load addr=0000bd08, load size=0000000f bytes, run addr=0800178c, run size=0000003c bytes, compression=lzss
+	.bss: load addr=0000bd28, load size=00000008 bytes, run addr=08001500, run size=0000028b bytes, compression=zero_init
+
+
+LINKER GENERATED HANDLER TABLE
+
+__TI_handler_table @ 0000bd18 records: 3, size/record: 4, table size: 12
+	index: 0, handler: __TI_zero_init
+	index: 1, handler: __TI_decompress_lzss
+	index: 2, handler: __TI_decompress_none
+
+
+GLOBAL SYMBOLS: SORTED ALPHABETICALLY BY Name 
+
+address   name                                
+-------   ----                                
+0000b9bd  C$$EXIT                             
+0000890c  IsdwdKeySequenceCorrect             
+UNDEFED   SHT$$INIT_ARRAY$$Base               
+UNDEFED   SHT$$INIT_ARRAY$$Limit              
+0000bd30  __TI_CINIT_Base                     
+0000bd40  __TI_CINIT_Limit                    
+0000bd18  __TI_Handler_Table_Base             
+0000bd24  __TI_Handler_Table_Limit            
+00009ab0  __TI_PINIT_Base                     
+00009ab4  __TI_PINIT_Limit                    
+0000b805  __TI_auto_init_nobinit_nopinit      
+0000b5b5  __TI_decompress_lzss                
+0000b99d  __TI_decompress_none                
+0000b621  __TI_ltoa                           
+ffffffff  __TI_pprof_out_hndl                 
+0000620d  __TI_printfi                        
+ffffffff  __TI_prof_data_size                 
+ffffffff  __TI_prof_data_start                
+00000000  __TI_static_base__                  
+0000b929  __TI_zero_init_nomemset             
+0000b9b5  __aeabi_errno_addr                  
+00006c5b  __aeabi_idiv0                       
+00006c5b  __aeabi_ldiv0                       
+0000b4c5  __aeabi_memclr                      
+0000b4c5  __aeabi_memclr4                     
+0000b4c5  __aeabi_memclr8                     
+0000b3af  __aeabi_memcpy                      
+0000b3af  __aeabi_memcpy4                     
+0000b3af  __aeabi_memcpy8                     
+0000b4c7  __aeabi_memset                      
+0000b4c7  __aeabi_memset4                     
+0000b4c7  __aeabi_memset8                     
+0000b768  __aeabi_uidiv                       
+0000b768  __aeabi_uidivmod                    
+00009d84  __aeabi_uldivmod                    
+ffffffff  __binit__                           
+ffffffff  __c_args__                          
+08001500  __start___llvm_prf_cnts             
+08001500  __stop___llvm_prf_cnts              
+0000a038  _c_int00                            
+000099c8  _coreClearAuxiliaryDataFault_       
+000099dc  _coreClearAuxiliaryInstructionFault_
+000099a0  _coreClearDataFaultAddress_         
+00009978  _coreClearDataFault_                
+000099b4  _coreClearInstructionFaultAddress_  
+0000998c  _coreClearInstructionFault_         
+0000990c  _coreDisableEventBusExport_         
+00009950  _coreDisableFlashEcc_               
+0000992c  _coreDisableRamEcc_                 
+000098fc  _coreEnableEventBusExport_          
+0000993c  _coreEnableFlashEcc_                
+00009960  _coreEnableIrqVicOffset_            
+0000991c  _coreEnableRamEcc_                  
+000098e4  _coreEnableVfp_                     
+000099c0  _coreGetAuxiliaryDataFault_         
+000099d4  _coreGetAuxiliaryInstructionFault_  
+00009998  _coreGetDataFaultAddress_           
+00009970  _coreGetDataFault_                  
+000099ac  _coreGetInstructionFaultAddress_    
+00009984  _coreGetInstructionFault_           
+0000976c  _coreInitRegisters_                 
+00009878  _coreInitStackPointer_              
+0000bbc8  _ctypes_                            
+0000af8c  _dabort                             
+000099f0  _disable_FIQ_interrupt_             
+000099f8  _disable_IRQ_interrupt_             
+000099e8  _disable_interrupt_                 
+00009a00  _enable_interrupt_                  
+00009a90  _errata_CORTEXR4_57_                
+00009aa0  _errata_CORTEXR4_66_                
+00007f3c  _errata_SSWF021_45_both_plls        
+00008130  _errata_SSWF021_45_pll1             
+000082a8  _errata_SSWF021_45_pll2             
+00009a08  _esmCcmErrorsClear_                 
+000098c4  _getCPSRValue_                      
+000098cc  _gotoCPUIdle_                       
+0000b1b0  _pmuDisableCountersGlobal_          
+0000b1a0  _pmuEnableCountersGlobal_           
+0000b20c  _pmuGetCycleCount_                  
+0000b214  _pmuGetEventCount_                  
+0000b220  _pmuGetOverflow_                    
+0000b154  _pmuInit_                           
+0000b1e0  _pmuResetCounters_                  
+0000b1c0  _pmuResetCycleCounter_              
+0000b1d0  _pmuResetEventCounters_             
+0000b200  _pmuSetCountEvent_                  
+0000b1f0  _pmuStartCounters_                  
+0000b1f8  _pmuStopCounters_                   
+UNDEFED   _system_post_cinit                  
+0000b9bd  abort                               
+0000126c  adc1ParityCheck                     
+00001358  adc2ParityCheck                     
+0000b719  atoi                                
+ffffffff  binit                               
+000055e4  can1GetConfigValue                  
+0000aca0  can1HighLevelInterrupt              
+00001410  can1ParityCheck                     
+000014e8  can2ParityCheck                     
+000015b0  can3ParityCheck                     
+00005484  canDisableErrorNotification         
+00005464  canDisableStatusChangeNotification  
+000054dc  canDisableloopback                  
+00005424  canEnableErrorNotification          
+00005444  canEnableStatusChangeNotification   
+000054a4  canEnableloopback                   
+0000b29c  canErrorNotification                
+000051cc  canFillMessageObjectData            
+00004ef4  canGetData                          
+00005400  canGetErrorLevel                    
+0000504c  canGetID                            
+000053dc  canGetLastError                     
+00004cac  canInit                             
+000055c8  canIoRxGetBit                       
+0000550c  canIoSetDirection                   
+0000555c  canIoSetPort                        
+000055ac  canIoTxGetBit                       
+00005380  canIsMessageBoxValid                
+00005324  canIsRxMessageArrived               
+000052c8  canIsTxMessagePending               
+0000b2c4  canMessageNotification              
+0000512c  canSendRemoteFrame                  
+0000b2b0  canStatusChangeNotification         
+00004df8  canTransmit                         
+000050b4  canUpdateID                         
+0000b90c  can_request_event                   
+0000b91c  can_scheduler_1s_tick               
+00000030  ccmSelfCheck                        
+000026fc  ccmr4GetConfigValue                 
+00000938  checkB0RAMECC                       
+00000b28  checkB1RAMECC                       
+00001c18  checkClockMonitor                   
+00000d18  checkFlashECC                       
+00001cf4  checkFlashEEPROMECC                 
+00001e8c  checkPLL1Slip                       
+00001f8c  checkPLL2Slip                       
+00002050  checkRAMAddrParity                  
+000019d0  checkRAMECC                         
+0000215c  checkRAMUERRTest                    
+000007bc  checkefcSelfTest                    
+0000b8ef  copysign                            
+0000b8ef  copysignl                           
+00000234  cpuSelfTest                         
+00000dfc  cpuSelfTestFail                     
+080017bc  cpu_time_sec                        
+080017c0  cpu_time_valid                      
+080017b8  current_nms_fault                   
+080017b7  current_sel                         
+00004bd0  customTrimLPO                       
+00000df4  custom_dabort                       
+0000a844  debug_print_can_payload             
+00003858  decide_gps_primary                  
+00002b58  disableParity                       
+0000b2ec  dmaGroupANotification               
+00000eac  dmaParityCheck                      
+00008974  dwdClearFlag                        
+000088a8  dwdCounterEnable                    
+000088f0  dwdGenerateSysReset                 
+00008940  dwdGetStatus                        
+00008984  dwdGetViolationStatus               
+0000882c  dwdInit                             
+000088d4  dwdReset                            
+000088b8  dwdSetPreload                       
+0000889c  dwwdGetCurrentDownCounter           
+00008854  dwwdInit                            
+00000660  efcCheck                            
+00002660  efcGetConfigValue                   
+00000794  efcSelfTest                         
+000006e8  efcStuckZeroTest                    
+00002ad0  enableParity                        
+0000276c  errata_PBIST_4                      
+080017c4  errno                               
+00009334  esmActivateNormalOperation          
+00009408  esmClearStatus                      
+00009448  esmClearStatusBuffer                
+000092fc  esmDisableError                     
+0000936c  esmDisableInterrupt                 
+000092d4  esmEnableError                      
+00009344  esmEnableInterrupt                  
+00009540  esmEnterSelfTest                    
+000092b8  esmError                            
+00009618  esmGetConfigValue                   
+00009484  esmGetStatus                        
+00009508  esmGetStatusBuffer                  
+0000b234  esmGroup1Notification               
+0000b244  esmGroup2Notification               
+0000aa88  esmHighInterrupt                    
+000091b0  esmInit                             
+000095c8  esmSelfTestStatus                   
+00009464  esmSetCounterPreloadValue           
+00009394  esmSetInterruptLevel                
+00009324  esmTriggerErrorPinReset             
+0800178c  fallback_active                     
+0000b075  floor                               
+0000b075  floorl                              
+000022c4  fmcBus1ParityCheck                  
+0000085c  fmcBus2Check                        
+00000898  fmcECCcheck                         
+0000b541  frexp                               
+0000b541  frexpl                              
+08001728  gps1_frame                          
+080017a1  gps1_frame_valid                    
+08001798  gps1_last_ok_sec                    
+080017a2  gps1_new_frame                      
+000032f8  gps1_parse_byte                     
+08001500  gps1_rx_buf                         
+080017a6  gps1_rx_head                        
+00002f18  gps1_rx_pop                         
+080017a8  gps1_rx_tail                        
+08001741  gps2_frame                          
+080017a3  gps2_frame_valid                    
+0800179c  gps2_last_ok_sec                    
+080017a4  gps2_new_frame                      
+000036bc  gps2_parse_byte                     
+08001600  gps2_rx_buf                         
+080017aa  gps2_rx_head                        
+00002f74  gps2_rx_pop                         
+080017ac  gps2_rx_tail                        
+080017a0  gps_faults                          
+00003b98  gps_process                         
+0000b9c4  handlePLLLockFail                   
+00000f58  het1ParityCheck                     
+000010c0  het2ParityCheck                     
+00001004  htu1ParityCheck                     
+000011bc  htu2ParityCheck                     
+0000ae9d  ldexp                               
+0000ae9d  ldexpl                              
+00008f7c  linHighLevelInterrupt               
+0000a508  main                                
+000042b0  mapClocks                           
+0000b8c9  memccpy                             
+0000b3af  memcpy                              
+00000174  memoryInit                          
+0000b254  memoryPort0TestFailNotification     
+0000b270  memoryPort1TestFailNotification     
+0000b4cd  memset                              
+00001684  mibspi1ParityCheck                  
+0000178c  mibspi3ParityCheck                  
+000018b0  mibspi5ParityCheck                  
+00007688  muxInit                             
+000023ec  pbistFail                           
+00002470  pbistGetConfigValue                 
+000005a8  pbistIsTestCompleted                
+000005d4  pbistIsTestPassed                   
+00000608  pbistPortTestStatus                 
+000004ac  pbistRun                            
+000002cc  pbistSelfCheck                      
+00000578  pbistStop                           
+0000425c  periphInit                          
+0000b9c0  phantomInterrupt                    
+00007b24  pinmuxGetConfigValue                
+00000000  resetEntry                          
+0000b7b8  rtiCompare0Interrupt                
+00008a34  rtiDisableNotification              
+00008a0c  rtiEnableNotification               
+00008a50  rtiGetConfigValue                   
+000087a0  rtiGetCurrentTick                   
+00008778  rtiGetPeriod                        
+000085a0  rtiInit                             
+00003b48  rtiNotification                     
+000086ec  rtiResetCounter                     
+00008750  rtiSetPeriod                        
+00008694  rtiStartCounter                     
+000086c0  rtiStopCounter                      
+0800178d  rti_tick_flag                       
+0800178a  rx_byte                             
+0000ae9d  scalbn                              
+0000ae9d  scalbnl                             
+0000720c  sciDisableLoopback                  
+00007298  sciDisableNotification              
+000071d8  sciEnableLoopback                   
+00007230  sciEnableNotification               
+00007300  sciEnterResetState                  
+00007320  sciExitResetState                   
+00007340  sciGetConfigValue                   
+00008bdc  sciHighLevelInterrupt               
+00006c5c  sciInit                             
+00007088  sciIsIdleDetected                   
+0000706c  sciIsRxReady                        
+00006eec  sciIsTxReady                        
+00008dac  sciLowLevelInterrupt                
+00003088  sciNotification                     
+00007100  sciReceive                          
+000070d4  sciReceiveByte                      
+000070a4  sciRxError                          
+00006f38  sciSend                             
+00006f08  sciSendByte                         
+00006e50  sciSetBaudrate                      
+00006e30  sciSetFunctional                    
+00007498  scilinGetConfigValue                
+08001790  seconds_in_fallback                 
+08001794  seconds_uptime                      
+00000020  selftestFailNotification            
+0000a78c  send_cpu_time_can                   
+0000421c  setupFlash                          
+00004148  setupPLL                            
+0000b889  sprintf                             
+00004a94  sramGetConfigValue                  
+000025bc  stcGetConfigValue                   
+000001b8  stcSelfCheck                        
+00000df8  stcSelfCheckFail                    
+0000b95f  strchr                              
+0000b975  strlen                              
+000044d4  systemGetConfigValue                
+000043d8  systemInit                          
+000044a4  systemPowerDown                     
+000048e8  tcmflashGetConfigValue              
+080017c1  time_initialized                    
+000041a8  trimLPO                             
+00005888  vimChannelMap                       
+00005af4  vimDisableInterrupt                 
+0000592c  vimEnableInterrupt                  
+00005ba0  vimGetConfigValue                   
+000057b4  vimInit                             
+00000e00  vimParityCheck                      
+00009ab8  vimParityErrorHandler               
+0000b98b  wcslen                              
+
+
+GLOBAL SYMBOLS: SORTED BY Symbol Address 
+
+address   name                                
+-------   ----                                
+00000000  __TI_static_base__                  
+00000000  resetEntry                          
+00000020  selftestFailNotification            
+00000030  ccmSelfCheck                        
+00000174  memoryInit                          
+000001b8  stcSelfCheck                        
+00000234  cpuSelfTest                         
+000002cc  pbistSelfCheck                      
+000004ac  pbistRun                            
+00000578  pbistStop                           
+000005a8  pbistIsTestCompleted                
+000005d4  pbistIsTestPassed                   
+00000608  pbistPortTestStatus                 
+00000660  efcCheck                            
+000006e8  efcStuckZeroTest                    
+00000794  efcSelfTest                         
+000007bc  checkefcSelfTest                    
+0000085c  fmcBus2Check                        
+00000898  fmcECCcheck                         
+00000938  checkB0RAMECC                       
+00000b28  checkB1RAMECC                       
+00000d18  checkFlashECC                       
+00000df4  custom_dabort                       
+00000df8  stcSelfCheckFail                    
+00000dfc  cpuSelfTestFail                     
+00000e00  vimParityCheck                      
+00000eac  dmaParityCheck                      
+00000f58  het1ParityCheck                     
+00001004  htu1ParityCheck                     
+000010c0  het2ParityCheck                     
+000011bc  htu2ParityCheck                     
+0000126c  adc1ParityCheck                     
+00001358  adc2ParityCheck                     
+00001410  can1ParityCheck                     
+000014e8  can2ParityCheck                     
+000015b0  can3ParityCheck                     
+00001684  mibspi1ParityCheck                  
+0000178c  mibspi3ParityCheck                  
+000018b0  mibspi5ParityCheck                  
+000019d0  checkRAMECC                         
+00001c18  checkClockMonitor                   
+00001cf4  checkFlashEEPROMECC                 
+00001e8c  checkPLL1Slip                       
+00001f8c  checkPLL2Slip                       
+00002050  checkRAMAddrParity                  
+0000215c  checkRAMUERRTest                    
+000022c4  fmcBus1ParityCheck                  
+000023ec  pbistFail                           
+00002470  pbistGetConfigValue                 
+000025bc  stcGetConfigValue                   
+00002660  efcGetConfigValue                   
+000026fc  ccmr4GetConfigValue                 
+0000276c  errata_PBIST_4                      
+00002ad0  enableParity                        
+00002b58  disableParity                       
+00002f18  gps1_rx_pop                         
+00002f74  gps2_rx_pop                         
+00003088  sciNotification                     
+000032f8  gps1_parse_byte                     
+000036bc  gps2_parse_byte                     
+00003858  decide_gps_primary                  
+00003b48  rtiNotification                     
+00003b98  gps_process                         
+00004148  setupPLL                            
+000041a8  trimLPO                             
+0000421c  setupFlash                          
+0000425c  periphInit                          
+000042b0  mapClocks                           
+000043d8  systemInit                          
+000044a4  systemPowerDown                     
+000044d4  systemGetConfigValue                
+000048e8  tcmflashGetConfigValue              
+00004a94  sramGetConfigValue                  
+00004bd0  customTrimLPO                       
+00004cac  canInit                             
+00004df8  canTransmit                         
+00004ef4  canGetData                          
+0000504c  canGetID                            
+000050b4  canUpdateID                         
+0000512c  canSendRemoteFrame                  
+000051cc  canFillMessageObjectData            
+000052c8  canIsTxMessagePending               
+00005324  canIsRxMessageArrived               
+00005380  canIsMessageBoxValid                
+000053dc  canGetLastError                     
+00005400  canGetErrorLevel                    
+00005424  canEnableErrorNotification          
+00005444  canEnableStatusChangeNotification   
+00005464  canDisableStatusChangeNotification  
+00005484  canDisableErrorNotification         
+000054a4  canEnableloopback                   
+000054dc  canDisableloopback                  
+0000550c  canIoSetDirection                   
+0000555c  canIoSetPort                        
+000055ac  canIoTxGetBit                       
+000055c8  canIoRxGetBit                       
+000055e4  can1GetConfigValue                  
+000057b4  vimInit                             
+00005888  vimChannelMap                       
+0000592c  vimEnableInterrupt                  
+00005af4  vimDisableInterrupt                 
+00005ba0  vimGetConfigValue                   
+0000620d  __TI_printfi                        
+00006c5b  __aeabi_idiv0                       
+00006c5b  __aeabi_ldiv0                       
+00006c5c  sciInit                             
+00006e30  sciSetFunctional                    
+00006e50  sciSetBaudrate                      
+00006eec  sciIsTxReady                        
+00006f08  sciSendByte                         
+00006f38  sciSend                             
+0000706c  sciIsRxReady                        
+00007088  sciIsIdleDetected                   
+000070a4  sciRxError                          
+000070d4  sciReceiveByte                      
+00007100  sciReceive                          
+000071d8  sciEnableLoopback                   
+0000720c  sciDisableLoopback                  
+00007230  sciEnableNotification               
+00007298  sciDisableNotification              
+00007300  sciEnterResetState                  
+00007320  sciExitResetState                   
+00007340  sciGetConfigValue                   
+00007498  scilinGetConfigValue                
+00007688  muxInit                             
+00007b24  pinmuxGetConfigValue                
+00007f3c  _errata_SSWF021_45_both_plls        
+00008130  _errata_SSWF021_45_pll1             
+000082a8  _errata_SSWF021_45_pll2             
+000085a0  rtiInit                             
+00008694  rtiStartCounter                     
+000086c0  rtiStopCounter                      
+000086ec  rtiResetCounter                     
+00008750  rtiSetPeriod                        
+00008778  rtiGetPeriod                        
+000087a0  rtiGetCurrentTick                   
+0000882c  dwdInit                             
+00008854  dwwdInit                            
+0000889c  dwwdGetCurrentDownCounter           
+000088a8  dwdCounterEnable                    
+000088b8  dwdSetPreload                       
+000088d4  dwdReset                            
+000088f0  dwdGenerateSysReset                 
+0000890c  IsdwdKeySequenceCorrect             
+00008940  dwdGetStatus                        
+00008974  dwdClearFlag                        
+00008984  dwdGetViolationStatus               
+00008a0c  rtiEnableNotification               
+00008a34  rtiDisableNotification              
+00008a50  rtiGetConfigValue                   
+00008bdc  sciHighLevelInterrupt               
+00008dac  sciLowLevelInterrupt                
+00008f7c  linHighLevelInterrupt               
+000091b0  esmInit                             
+000092b8  esmError                            
+000092d4  esmEnableError                      
+000092fc  esmDisableError                     
+00009324  esmTriggerErrorPinReset             
+00009334  esmActivateNormalOperation          
+00009344  esmEnableInterrupt                  
+0000936c  esmDisableInterrupt                 
+00009394  esmSetInterruptLevel                
+00009408  esmClearStatus                      
+00009448  esmClearStatusBuffer                
+00009464  esmSetCounterPreloadValue           
+00009484  esmGetStatus                        
+00009508  esmGetStatusBuffer                  
+00009540  esmEnterSelfTest                    
+000095c8  esmSelfTestStatus                   
+00009618  esmGetConfigValue                   
+0000976c  _coreInitRegisters_                 
+00009878  _coreInitStackPointer_              
+000098c4  _getCPSRValue_                      
+000098cc  _gotoCPUIdle_                       
+000098e4  _coreEnableVfp_                     
+000098fc  _coreEnableEventBusExport_          
+0000990c  _coreDisableEventBusExport_         
+0000991c  _coreEnableRamEcc_                  
+0000992c  _coreDisableRamEcc_                 
+0000993c  _coreEnableFlashEcc_                
+00009950  _coreDisableFlashEcc_               
+00009960  _coreEnableIrqVicOffset_            
+00009970  _coreGetDataFault_                  
+00009978  _coreClearDataFault_                
+00009984  _coreGetInstructionFault_           
+0000998c  _coreClearInstructionFault_         
+00009998  _coreGetDataFaultAddress_           
+000099a0  _coreClearDataFaultAddress_         
+000099ac  _coreGetInstructionFaultAddress_    
+000099b4  _coreClearInstructionFaultAddress_  
+000099c0  _coreGetAuxiliaryDataFault_         
+000099c8  _coreClearAuxiliaryDataFault_       
+000099d4  _coreGetAuxiliaryInstructionFault_  
+000099dc  _coreClearAuxiliaryInstructionFault_
+000099e8  _disable_interrupt_                 
+000099f0  _disable_FIQ_interrupt_             
+000099f8  _disable_IRQ_interrupt_             
+00009a00  _enable_interrupt_                  
+00009a08  _esmCcmErrorsClear_                 
+00009a90  _errata_CORTEXR4_57_                
+00009aa0  _errata_CORTEXR4_66_                
+00009ab0  __TI_PINIT_Base                     
+00009ab4  __TI_PINIT_Limit                    
+00009ab8  vimParityErrorHandler               
+00009d84  __aeabi_uldivmod                    
+0000a038  _c_int00                            
+0000a508  main                                
+0000a78c  send_cpu_time_can                   
+0000a844  debug_print_can_payload             
+0000aa88  esmHighInterrupt                    
+0000aca0  can1HighLevelInterrupt              
+0000ae9d  ldexp                               
+0000ae9d  ldexpl                              
+0000ae9d  scalbn                              
+0000ae9d  scalbnl                             
+0000af8c  _dabort                             
+0000b075  floor                               
+0000b075  floorl                              
+0000b154  _pmuInit_                           
+0000b1a0  _pmuEnableCountersGlobal_           
+0000b1b0  _pmuDisableCountersGlobal_          
+0000b1c0  _pmuResetCycleCounter_              
+0000b1d0  _pmuResetEventCounters_             
+0000b1e0  _pmuResetCounters_                  
+0000b1f0  _pmuStartCounters_                  
+0000b1f8  _pmuStopCounters_                   
+0000b200  _pmuSetCountEvent_                  
+0000b20c  _pmuGetCycleCount_                  
+0000b214  _pmuGetEventCount_                  
+0000b220  _pmuGetOverflow_                    
+0000b234  esmGroup1Notification               
+0000b244  esmGroup2Notification               
+0000b254  memoryPort0TestFailNotification     
+0000b270  memoryPort1TestFailNotification     
+0000b29c  canErrorNotification                
+0000b2b0  canStatusChangeNotification         
+0000b2c4  canMessageNotification              
+0000b2ec  dmaGroupANotification               
+0000b3af  __aeabi_memcpy                      
+0000b3af  __aeabi_memcpy4                     
+0000b3af  __aeabi_memcpy8                     
+0000b3af  memcpy                              
+0000b4c5  __aeabi_memclr                      
+0000b4c5  __aeabi_memclr4                     
+0000b4c5  __aeabi_memclr8                     
+0000b4c7  __aeabi_memset                      
+0000b4c7  __aeabi_memset4                     
+0000b4c7  __aeabi_memset8                     
+0000b4cd  memset                              
+0000b541  frexp                               
+0000b541  frexpl                              
+0000b5b5  __TI_decompress_lzss                
+0000b621  __TI_ltoa                           
+0000b719  atoi                                
+0000b768  __aeabi_uidiv                       
+0000b768  __aeabi_uidivmod                    
+0000b7b8  rtiCompare0Interrupt                
+0000b805  __TI_auto_init_nobinit_nopinit      
+0000b889  sprintf                             
+0000b8c9  memccpy                             
+0000b8ef  copysign                            
+0000b8ef  copysignl                           
+0000b90c  can_request_event                   
+0000b91c  can_scheduler_1s_tick               
+0000b929  __TI_zero_init_nomemset             
+0000b95f  strchr                              
+0000b975  strlen                              
+0000b98b  wcslen                              
+0000b99d  __TI_decompress_none                
+0000b9b5  __aeabi_errno_addr                  
+0000b9bd  C$$EXIT                             
+0000b9bd  abort                               
+0000b9c0  phantomInterrupt                    
+0000b9c4  handlePLLLockFail                   
+0000bbc8  _ctypes_                            
+0000bd18  __TI_Handler_Table_Base             
+0000bd24  __TI_Handler_Table_Limit            
+0000bd30  __TI_CINIT_Base                     
+0000bd40  __TI_CINIT_Limit                    
+08001500  __start___llvm_prf_cnts             
+08001500  __stop___llvm_prf_cnts              
+08001500  gps1_rx_buf                         
+08001600  gps2_rx_buf                         
+08001728  gps1_frame                          
+08001741  gps2_frame                          
+0800178a  rx_byte                             
+0800178c  fallback_active                     
+0800178d  rti_tick_flag                       
+08001790  seconds_in_fallback                 
+08001794  seconds_uptime                      
+08001798  gps1_last_ok_sec                    
+0800179c  gps2_last_ok_sec                    
+080017a0  gps_faults                          
+080017a1  gps1_frame_valid                    
+080017a2  gps1_new_frame                      
+080017a3  gps2_frame_valid                    
+080017a4  gps2_new_frame                      
+080017a6  gps1_rx_head                        
+080017a8  gps1_rx_tail                        
+080017aa  gps2_rx_head                        
+080017ac  gps2_rx_tail                        
+080017b7  current_sel                         
+080017b8  current_nms_fault                   
+080017bc  cpu_time_sec                        
+080017c0  cpu_time_valid                      
+080017c1  time_initialized                    
+080017c4  errno                               
+ffffffff  __TI_pprof_out_hndl                 
+ffffffff  __TI_prof_data_size                 
+ffffffff  __TI_prof_data_start                
+ffffffff  __binit__                           
+ffffffff  __c_args__                          
+ffffffff  binit                               
+UNDEFED   SHT$$INIT_ARRAY$$Base               
+UNDEFED   SHT$$INIT_ARRAY$$Limit              
+UNDEFED   _system_post_cinit                  
+
+[316 symbols]
